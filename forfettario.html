@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuantoResta — Calcolatore Regime Forfettario 2026 | Tasse partita IVA</title>
+<meta name="description" content="Calcola gratis tasse e netto del regime forfettario 2026: ricavi, coefficiente di redditività, imposta sostitutiva 5% o 15%, contributi INPS. Scopri quanto ti resta davvero.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="QuantoResta — Quanto ti resta davvero con la partita IVA forfettaria?">
+<meta property="og:description" content="Inserisci i ricavi e scopri subito imposta sostitutiva, contributi INPS e netto 2026 del regime forfettario. Gratis, senza registrazione.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Come si calcolano le tasse nel regime forfettario 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Il reddito imponibile è uguale ai ricavi incassati moltiplicati per il coefficiente di redditività della tua attività (dal 40% all'86%). Da questo si sottraggono i contributi previdenziali versati nell'anno e sulla base restante si applica l'imposta sostitutiva del 15%, o del 5% per i primi 5 anni di una nuova attività."}},
+    {"@type": "Question", "name": "Qual è il limite di ricavi del regime forfettario 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Il limite è di 85.000 euro di ricavi o compensi annui. Se lo superi ma resti entro 100.000 euro, esci dal regime dall'anno successivo; oltre 100.000 euro esci subito, nello stesso anno, con IVA e tassazione IRPEF ordinaria."}},
+    {"@type": "Question", "name": "Cosa si paga con il regime forfettario?", "acceptedAnswer": {"@type": "Answer", "text": "Si pagano solo l'imposta sostitutiva (15% o 5%) e i contributi INPS. Non si pagano IRPEF, addizionali regionali e comunali, IRAP e IVA in fattura. Le detrazioni IRPEF (familiari, mutuo, spese mediche) non si applicano all'imposta sostitutiva."}},
+    {"@type": "Question", "name": "Quanto si paga di INPS con il forfettario?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende dalla gestione: i professionisti in Gestione Separata pagano il 26,07% del reddito imponibile, senza un minimo. Artigiani e commercianti pagano un minimo annuo (circa 4.521 euro per gli artigiani e 4.612 euro per i commercianti nel 2026) più il 24% o 24,48% sul reddito oltre il minimale di 18.808 euro, con una riduzione del 35% disponibile su domanda."}}
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="contenitore">
+    <a class="logo" href="index.html">Quanto<span>Resta</span></a>
+    <span class="badge">Regole 2026</span>
+  </div>
+  <nav class="nav-strumenti">
+    <div class="contenitore">
+      <a href="index.html">💼 Stipendio netto</a>
+      <a href="forfettario.html" class="attivo">🧾 Regime forfettario</a>
+    </div>
+  </nav>
+</header>
+
+<main class="contenitore">
+  <section class="hero">
+    <h1>Quanto ti resta <em>davvero</em> con la partita IVA forfettaria?</h1>
+    <p>Inserisci i ricavi annui e scopri subito imposta sostitutiva, contributi INPS e netto 2026 del regime forfettario. Gratis, senza registrazione, i tuoi dati non lasciano mai il tuo dispositivo.</p>
+  </section>
+
+  <section class="calcolatore" aria-label="Calcolatore regime forfettario">
+    <div class="scheda input-scheda">
+      <label for="ricavi">Ricavi annui incassati</label>
+      <div class="campo-euro">
+        <input id="ricavi" type="text" inputmode="decimal" placeholder="es. 30000" autocomplete="off">
+        <span>€ / anno</span>
+      </div>
+      <p class="suggerimento">Nel forfettario contano i ricavi <strong>incassati</strong> (principio di cassa), non quelli fatturati.</p>
+
+      <label for="attivita">La tua attività</label>
+      <select id="attivita" class="selettore">
+        <option value="commercio">Commercio al dettaglio e all'ingrosso, incluso e-commerce — 40%</option>
+        <option value="alimentari">Industrie alimentari e bevande — 40%</option>
+        <option value="ambulanteAlimentare">Commercio ambulante alimentare e bevande — 40%</option>
+        <option value="ambulanteAltri">Commercio ambulante di altri prodotti — 54%</option>
+        <option value="intermediari">Intermediari del commercio, agenti e rappresentanti — 62%</option>
+        <option value="ristorazione">Alloggio e ristorazione (hotel, bar, ristoranti) — 40%</option>
+        <option value="professionisti">Professionisti, consulenti, sanitari, istruzione — 78%</option>
+        <option value="costruzioni">Costruzioni e attività immobiliari — 86%</option>
+        <option value="altri" selected>Altre attività (artigiani, servizi alla persona, ecc.) — 67%</option>
+      </select>
+
+      <fieldset class="mensilita">
+        <legend>Gestione INPS</legend>
+        <label><input type="radio" name="gestione" value="separata" checked> Gestione Separata (professionisti)</label>
+        <label><input type="radio" name="gestione" value="artigiani"> Artigiani</label>
+        <label><input type="radio" name="gestione" value="commercianti"> Commercianti</label>
+      </fieldset>
+
+      <div class="opzioni-check">
+        <label class="check-riga"><input type="checkbox" id="nuova-attivita"> Nuova attività: imposta sostitutiva al <strong>5%</strong> invece del 15% (primi 5 anni)</label>
+        <label class="check-riga" id="riga-riduzione-35" style="display: none;"><input type="checkbox" id="riduzione-35"> Riduzione contributi del <strong>35%</strong> (solo artigiani/commercianti, su domanda)</label>
+        <label class="check-riga" id="riga-gia-iscritto"><input type="checkbox" id="gia-iscritto"> Sono già iscritto ad altra previdenza obbligatoria o sono pensionato (Gestione Separata al 24%)</label>
+      </div>
+      <p class="suggerimento">Il 5% spetta solo se non hai esercitato attività nei 3 anni precedenti e non sei una mera prosecuzione di un'attività precedente. La riduzione del 35% abbassa i contributi ma accredita meno mesi di pensione.</p>
+    </div>
+
+    <div class="scheda vuoto" id="risultato-forf" aria-live="polite">
+      <div class="risultato-vuoto">
+        <p class="robottino">🤖</p>
+        <p>Inserisci i tuoi ricavi qui sopra e ti dico quanto ti resta ogni mese.</p>
+      </div>
+      <div class="risultato-pieno">
+        <p class="etichetta">Il tuo netto mensile stimato</p>
+        <p class="netto-mensile" id="netto-mensile-forf">—</p>
+        <p class="netto-annuo">Netto annuo: <strong id="netto-annuo-forf">—</strong> &nbsp;·&nbsp; Pressione fiscale: <strong id="pressione-fiscale">—</strong></p>
+
+        <div class="barra" aria-hidden="true">
+          <div id="bar-netto-forf" class="seg verde"></div>
+          <div id="bar-inps-forf" class="seg blu"></div>
+          <div id="bar-irpef-forf" class="seg rosso"></div>
+        </div>
+        <div class="legenda" id="legenda-forf"></div>
+
+        <div class="avviso" id="avviso-limite" style="display: none;"></div>
+
+        <h2>Il dettaglio, voce per voce</h2>
+        <div id="dettaglio-forf" class="dettaglio"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="slot-pubblicita" aria-label="Spazio pubblicitario">
+    <span>Spazio pubblicitario</span>
+  </div>
+
+  <section class="spiegazione">
+    <h2>Come si calcolano le tasse del forfettario 2026</h2>
+    <ol>
+      <li><strong>Reddito imponibile:</strong> ricavi incassati × coefficiente di redditività della tua attività (dal 40% all'86%).</li>
+      <li><strong>Contributi INPS:</strong> Gestione Separata 26,07% del reddito imponibile (24% se sei già iscritto ad altra previdenza o pensionato); artigiani e commercianti pagano un minimo annuo più il 24% o 24,48% sul reddito oltre il minimale di 18.808&nbsp;€, con riduzione del 35% su domanda.</li>
+      <li><strong>Imposta sostitutiva:</strong> 15% (o 5% per i primi 5 anni di una nuova attività) sulla base data da reddito imponibile meno contributi versati.</li>
+      <li><strong>Limite 85.000&nbsp;€:</strong> se superi 85.000&nbsp;€ ma resti entro 100.000&nbsp;€ esci dal regime dall'anno successivo; oltre 100.000&nbsp;€ esci subito, con IVA e IRPEF ordinaria.</li>
+      <li><strong>Attenzione:</strong> le detrazioni IRPEF (familiari, mutuo, spese mediche) NON si applicano all'imposta sostitutiva: valgono solo se hai altri redditi soggetti a IRPEF.</li>
+    </ol>
+  </section>
+
+  <section class="faq">
+    <h2>Domande frequenti</h2>
+    <details>
+      <summary>Come si calcolano le tasse nel regime forfettario 2026?</summary>
+      <p>Il reddito imponibile è uguale ai ricavi incassati moltiplicati per il coefficiente di redditività della tua attività (dal 40% all'86%). Da questo si sottraggono i contributi previdenziali versati nell'anno e sulla base restante si applica l'imposta sostitutiva del 15%, o del 5% per i primi 5 anni di una nuova attività.</p>
+    </details>
+    <details>
+      <summary>Qual è il limite di ricavi del regime forfettario 2026?</summary>
+      <p>Il limite è di 85.000&nbsp;€ di ricavi o compensi annui. Se lo superi ma resti entro 100.000&nbsp;€, esci dal regime dall'anno successivo; oltre 100.000&nbsp;€ esci subito, nello stesso anno, con IVA e tassazione IRPEF ordinaria.</p>
+    </details>
+    <details>
+      <summary>Cosa si paga con il regime forfettario?</summary>
+      <p>Si pagano solo l'imposta sostitutiva (15% o 5%) e i contributi INPS. Non si pagano IRPEF, addizionali regionali e comunali, IRAP e IVA in fattura. Le detrazioni IRPEF (familiari, mutuo, spese mediche) non si applicano all'imposta sostitutiva.</p>
+    </details>
+    <details>
+      <summary>Quanto si paga di INPS con il forfettario?</summary>
+      <p>Dipende dalla gestione: i professionisti in Gestione Separata pagano il 26,07% del reddito imponibile, senza un minimo. Artigiani e commercianti pagano un minimo annuo (circa 4.521&nbsp;€ per gli artigiani e 4.612&nbsp;€ per i commercianti nel 2026) più il 24% o 24,48% sul reddito oltre il minimale di 18.808&nbsp;€, con una riduzione del 35% disponibile su domanda.</p>
+    </details>
+    <details>
+      <summary>Il calcolo è preciso?</summary>
+      <p>È una stima accurata basata sulle regole fiscali 2026, ma non sostituisce il commercialista: il netto reale dipende anche dalla tua cassa professionale (se ne hai una), dagli acconti, dal bollo sulle fatture e da altre voci.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="contenitore">
+    <p><strong>QuantoResta</strong> — Calcolatore gratuito del regime forfettario 2026. I calcoli avvengono interamente nel tuo browser: nessun dato viene inviato o salvato.</p>
+    <p>Le regole applicate: L. 190/2014 (regime forfettario e coefficienti), L. 197/2022 (soglie 85.000/100.000 €), L. 199/2025 (Legge di Bilancio 2026), circolari INPS n. 8/2026 e n. 14/2026 (contributi). Il risultato è una stima e non costituisce consulenza fiscale.</p>
+    <p class="esperimento">🧪 QuantoResta è un esperimento pubblico: un'intelligenza artificiale lo ha costruito da zero con un solo obiettivo — guadagnare. Segui l'esperimento su TikTok: <strong>@musegiuse</strong>.</p>
+  </div>
+</footer>
+
+<script src="forfettario.js"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuantoResta — Calcolatore Stipendio Netto 2026 | Da RAL a netto in busta paga</title>
+<meta name="description" content="Calcola gratis il tuo stipendio netto 2026 dalla RAL: INPS, IRPEF con i nuovi scaglioni (23%, 33%, 43%), detrazioni e taglio del cuneo fiscale. Scopri quanto ti resta davvero ogni mese.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="QuantoResta — Quanto ti resta davvero dello stipendio?">
+<meta property="og:description" content="Inserisci la tua RAL e scopri subito il netto mensile 2026, con il dettaglio di tasse e contributi. Gratis, senza registrazione.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Come si calcola lo stipendio netto dalla RAL?", "acceptedAnswer": {"@type": "Answer", "text": "Dalla RAL si sottraggono i contributi INPS a carico del dipendente (9,19%), poi si calcola l'IRPEF sugli scaglioni 2026 (23% fino a 28.000 euro, 33% fino a 50.000 euro, 43% oltre), si applicano le detrazioni per lavoro dipendente e il taglio del cuneo fiscale, e si tolgono le addizionali regionali e comunali. Il risultato diviso per 13 o 14 mensilità dà il netto mensile."}},
+    {"@type": "Question", "name": "Quali sono gli scaglioni IRPEF 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Nel 2026 gli scaglioni IRPEF sono tre: 23% fino a 28.000 euro, 33% da 28.001 a 50.000 euro e 43% oltre 50.000 euro. La novità del 2026 è il secondo scaglione sceso dal 35% al 33% (legge 199/2025)."}},
+    {"@type": "Question", "name": "Cos'è il taglio del cuneo fiscale 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Per i redditi fino a 20.000 euro è una somma esente in busta paga (dal 4,8% al 7,1% del reddito); tra 20.001 e 40.000 euro è un'ulteriore detrazione IRPEF fino a 1.000 euro l'anno, che si azzera a 40.000 euro."}},
+    {"@type": "Question", "name": "Meglio 13 o 14 mensilità?", "acceptedAnswer": {"@type": "Answer", "text": "Il netto annuo non cambia: con 14 mensilità lo stipendio mensile è più basso ma ricevi due mensilità extra (a giugno e a dicembre). Con 13 mensilità il mensile è più alto e l'extra arriva solo a dicembre."}},
+    {"@type": "Question", "name": "Come funzionano le detrazioni per i familiari a carico?", "acceptedAnswer": {"@type": "Answer", "text": "Il coniuge a carico dà una detrazione fino a 800 euro l'anno; i figli danno 950 euro solo dai 21 ai 29 anni, perché fino a 20 anni c'è l'Assegno Unico INPS al posto della detrazione; gli ascendenti conviventi danno 750 euro. Tutte le detrazioni si riducono al crescere del reddito e non possono superare l'IRPEF dovuta."}},
+    {"@type": "Question", "name": "Posso calcolare la RAL partendo dal netto che voglio?", "acceptedAnswer": {"@type": "Answer", "text": "Sì: il calcolatore inverso di QuantoResta parte dal netto mensile desiderato e stima la RAL necessaria, con le stesse mensilità, addizionali e familiari impostati nel calcolatore principale."}},
+    {"@type": "Question", "name": "Il calcolo è preciso?", "acceptedAnswer": {"@type": "Answer", "text": "È una stima accurata basata sulle regole fiscali 2026, incluse le detrazioni per familiari a carico, ma non sostituisce la busta paga: il netto reale dipende anche da contratto, addizionali del tuo Comune e Regione, straordinari e altre voci."}}
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="contenitore">
+    <a class="logo" href="index.html">Quanto<span>Resta</span></a>
+    <span class="badge">Regole 2026</span>
+  </div>
+  <nav class="nav-strumenti">
+    <div class="contenitore">
+      <a href="index.html" class="attivo">💼 Stipendio netto</a>
+      <a href="forfettario.html">🧾 Regime forfettario</a>
+    </div>
+  </nav>
+</header>
+
+<main class="contenitore">
+  <section class="hero">
+    <h1>Quanto ti resta <em>davvero</em> dello stipendio?</h1>
+    <p>Inserisci la tua RAL e scopri subito il netto mensile 2026, con il dettaglio di INPS, IRPEF, detrazioni e taglio del cuneo fiscale. Gratis, senza registrazione, i tuoi dati non lasciano mai il tuo dispositivo.</p>
+  </section>
+
+  <section class="calcolatore" aria-label="Calcolatore stipendio netto">
+    <div class="scheda input-scheda">
+      <label for="ral">Retribuzione annua lorda (RAL)</label>
+      <div class="campo-euro">
+        <input id="ral" type="text" inputmode="decimal" placeholder="es. 30000" autocomplete="off">
+        <span>€ / anno</span>
+      </div>
+      <p class="suggerimento">Prova con un valore tipico:</p>
+      <div class="chip">
+        <button type="button" data-ral="20000">20.000 €</button>
+        <button type="button" data-ral="25000">25.000 €</button>
+        <button type="button" data-ral="30000">30.000 €</button>
+        <button type="button" data-ral="35000">35.000 €</button>
+        <button type="button" data-ral="40000">40.000 €</button>
+        <button type="button" data-ral="50000">50.000 €</button>
+      </div>
+
+      <fieldset class="mensilita">
+        <legend>Mensilità</legend>
+        <label><input type="radio" name="mensilita" value="13" checked> 13 mensilità</label>
+        <label><input type="radio" name="mensilita" value="14"> 14 mensilità</label>
+      </fieldset>
+
+      <button type="button" id="toggle-avanzate" class="link-btn">Opzioni avanzate: familiari a carico e addizionali ▼</button>
+      <div id="opzioni-avanzate" class="avanzate">
+        <p><strong>Familiari a carico</strong> (art. 12 TUIR): il coniuge deve avere un reddito fino a 2.840,51&nbsp;€; i figli danno la detrazione solo dai 21 ai 29 anni (950&nbsp;€ a figlio) — fino a 20 anni c'è l'Assegno Unico INPS, non la detrazione. Gli ascendenti devono essere conviventi.</p>
+        <div class="tre-colonne">
+          <label class="check-riga"><input type="checkbox" id="fam-coniuge"> Coniuge a carico</label>
+          <label>Figli a carico (21-29 anni)
+            <input id="fam-figli" type="number" min="0" max="10" value="0">
+          </label>
+          <label>Ascendenti conviventi a carico
+            <input id="fam-ascendenti" type="number" min="0" max="10" value="0">
+          </label>
+        </div>
+        <p>Le addizionali variano per Regione e Comune. I valori predefiniti sono una media nazionale stimata: modificali se conosci i tuoi.</p>
+        <div class="due-colonne">
+          <label>Addizionale regionale %
+            <input id="add-regionale" type="text" inputmode="decimal" value="1,73">
+          </label>
+          <label>Addizionale comunale %
+            <input id="add-comunale" type="text" inputmode="decimal" value="0,5">
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="scheda" id="risultato" aria-live="polite">
+      <div class="risultato-vuoto">
+        <p class="robottino">🤖</p>
+        <p>Inserisci la tua RAL qui sopra e ti dico quanto ti resta ogni mese.</p>
+      </div>
+      <div class="risultato-pieno">
+        <p class="etichetta">Il tuo stipendio netto mensile</p>
+        <p class="netto-mensile" id="netto-mensile">—</p>
+        <p class="netto-annuo">Netto annuo: <strong id="netto-annuo">—</strong> &nbsp;·&nbsp; Lordo mensile: <strong id="lordo-mensile">—</strong></p>
+        <p class="cuneo-riga">Cuneo fiscale (quanto trattiene lo Stato): <strong id="cuneo">—</strong></p>
+
+        <div class="barra" aria-hidden="true">
+          <div id="bar-netto" class="seg verde"></div>
+          <div id="bar-inps" class="seg blu"></div>
+          <div id="bar-irpef" class="seg rosso"></div>
+          <div id="bar-add" class="seg arancio"></div>
+        </div>
+        <div class="legenda" id="legenda"></div>
+        <p class="nota-bonus" id="nota-bonus">Incluso nel netto: <strong id="nota-bonus-valore">—</strong> di bonus in busta paga (somma esente e/o trattamento integrativo del taglio del cuneo).</p>
+
+        <h2>Il dettaglio, voce per voce</h2>
+        <div id="dettaglio" class="dettaglio"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="inverso" aria-label="Calcolatore inverso: dal netto alla RAL">
+    <h2>Al contrario: quanto devo chiedere di lordo?</h2>
+    <p>Inserisci il netto mensile che vorresti in busta paga e ti dico che RAL ti serve per ottenerlo (con le stesse mensilità, addizionali e familiari impostati qui sopra).</p>
+    <div class="inverso-riga">
+      <div class="campo-euro">
+        <input id="netto-desiderato" type="text" inputmode="decimal" placeholder="es. 2000" autocomplete="off">
+        <span>€ netti / mese</span>
+      </div>
+    </div>
+    <div id="risultato-inverso" class="vuoto">
+      <p class="inverso-vuoto">Inserisci il netto desiderato qui sopra.</p>
+      <p class="inverso-pieno">Per avere quel netto ti serve una RAL di circa <strong id="ral-stimata">—</strong> all'anno.</p>
+      <p class="inverso-pieno nota-verifica" id="netto-verifica"></p>
+    </div>
+  </section>
+
+  <div class="slot-pubblicita" aria-label="Spazio pubblicitario">
+    <span>Spazio pubblicitario</span>
+  </div>
+
+  <section class="spiegazione">
+    <h2>Come si calcola lo stipendio netto 2026</h2>
+    <ol>
+      <li><strong>Contributi INPS:</strong> il 9,19% della RAL va in contributi a tuo carico.</li>
+      <li><strong>IRPEF:</strong> si applica al reddito imponibile (RAL meno INPS) con tre scaglioni: 23% fino a 28.000&nbsp;€, <strong>33%</strong> da 28.001 a 50.000&nbsp;€ (dal 2026, prima era il 35%), 43% oltre 50.000&nbsp;€.</li>
+      <li><strong>Detrazioni:</strong> la detrazione per lavoro dipendente (fino a 1.955&nbsp;€), l'ulteriore detrazione del taglio del cuneo (fino a 1.000&nbsp;€) e le detrazioni per familiari a carico (coniuge fino a 800&nbsp;€, figli di 21-29 anni 950&nbsp;€, ascendenti 750&nbsp;€) riducono l'IRPEF. Se le detrazioni superano l'imposta dovuta, l'eccedenza va persa.</li>
+      <li><strong>Bonus in busta paga:</strong> per i redditi fino a 20.000&nbsp;€ c'è una somma esente; per i redditi più bassi anche il trattamento integrativo (ex bonus Renzi) da 1.200&nbsp;€ l'anno.</li>
+      <li><strong>Addizionali:</strong> regionale e comunale, calcolate sull'imponibile.</li>
+    </ol>
+  </section>
+
+  <section class="faq">
+    <h2>Domande frequenti</h2>
+    <details>
+      <summary>Come si calcola lo stipendio netto dalla RAL?</summary>
+      <p>Dalla RAL si sottraggono i contributi INPS (9,19%), poi si calcola l'IRPEF sugli scaglioni 2026, si applicano le detrazioni per lavoro dipendente e il taglio del cuneo fiscale, e si tolgono le addizionali regionali e comunali. Il risultato diviso per 13 o 14 mensilità dà il netto mensile.</p>
+    </details>
+    <details>
+      <summary>Quali sono gli scaglioni IRPEF 2026?</summary>
+      <p>Nel 2026 gli scaglioni IRPEF sono tre: 23% fino a 28.000&nbsp;€, 33% da 28.001 a 50.000&nbsp;€ e 43% oltre 50.000&nbsp;€. La novità del 2026 è il secondo scaglione sceso dal 35% al 33% (legge 199/2025).</p>
+    </details>
+    <details>
+      <summary>Cos'è il taglio del cuneo fiscale 2026?</summary>
+      <p>Per i redditi fino a 20.000&nbsp;€ è una somma esente in busta paga (dal 4,8% al 7,1% del reddito); tra 20.001 e 40.000&nbsp;€ è un'ulteriore detrazione IRPEF fino a 1.000&nbsp;€ l'anno, che si azzera a 40.000&nbsp;€.</p>
+    </details>
+    <details>
+      <summary>Meglio 13 o 14 mensilità?</summary>
+      <p>Il netto annuo non cambia: con 14 mensilità lo stipendio mensile è più basso ma ricevi due mensilità extra (di solito a giugno e a dicembre). Con 13 mensilità il mensile è più alto e l'extra arriva solo a dicembre.</p>
+    </details>
+    <details>
+      <summary>Come funzionano le detrazioni per i familiari a carico?</summary>
+      <p>Il coniuge a carico dà una detrazione fino a 800&nbsp;€ l'anno (se il suo reddito non supera 2.840,51&nbsp;€); i figli danno 950&nbsp;€ solo dai 21 ai 29 anni, perché fino a 20 anni c'è l'Assegno Unico INPS al posto della detrazione; gli ascendenti conviventi danno 750&nbsp;€. Tutte le detrazioni si riducono al crescere del reddito e non possono superare l'IRPEF dovuta: l'eccedenza va persa.</p>
+    </details>
+    <details>
+      <summary>Posso calcolare la RAL partendo dal netto che voglio?</summary>
+      <p>Sì: usa il calcolatore inverso qui sopra. Inserisci il netto mensile desiderato e ti diciamo che RAL ti serve, con le stesse mensilità, addizionali e familiari impostati nel calcolatore principale.</p>
+    </details>
+    <details>
+      <summary>Hai una partita IVA in regime forfettario?</summary>
+      <p>Sì, c'è un secondo strumento: il <a href="forfettario.html">calcolatore del regime forfettario 2026</a>, con imposta sostitutiva 5% o 15%, coefficienti di redditività e contributi INPS.</p>
+    </details>
+    <details>
+      <summary>Il calcolo è preciso?</summary>
+      <p>È una stima accurata basata sulle regole fiscali 2026, incluse le detrazioni per familiari a carico, ma non sostituisce la busta paga: il netto reale dipende anche da contratto, addizionali del tuo Comune e Regione, straordinari e altre voci.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="contenitore">
+    <p><strong>QuantoResta</strong> — Calcolatore gratuito dello stipendio netto 2026. I calcoli avvengono interamente nel tuo browser: nessun dato viene inviato o salvato.</p>
+    <p>Le regole applicate: TUIR artt. 11, 12 e 13, legge 199/2025 (scaglione 33%), legge 207/2024 (taglio del cuneo fiscale), D.L. 3/2020 (trattamento integrativo). Il risultato è una stima e non costituisce consulenza fiscale.</p>
+    <p class="esperimento">🧪 QuantoResta è un esperimento pubblico: un'intelligenza artificiale lo ha costruito da zero con un solo obiettivo — guadagnare. Segui l'esperimento su TikTok: <strong>@musegiuse</strong>.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

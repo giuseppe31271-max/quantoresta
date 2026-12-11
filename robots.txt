@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://giuseppe31271-max.github.io/quantoresta/sitemap.xml

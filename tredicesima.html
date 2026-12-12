@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuantoResta — Calcolo Tredicesima Netta 2026 | Quanto ti resta davvero</title>
+<meta name="description" content="Calcola gratis la tredicesima netta 2026: dal lordo mensile e dai mesi lavorati a INPS e IRPEF senza detrazioni. Scopri perché la tredicesima netta è più bassa dello stipendio.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://giuseppe31271-max.github.io/quantoresta/tredicesima.html">
+<meta property="og:title" content="QuantoResta — Quanto ti resta davvero della tredicesima?">
+<meta property="og:description" content="Inserisci il tuo lordo mensile e scopri subito la tredicesima netta 2026, con il dettaglio di INPS e IRPEF. Gratis, senza registrazione.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Come si calcola la tredicesima lorda?", "acceptedAnswer": {"@type": "Answer", "text": "La tredicesima lorda è uguale alla retribuzione lorda mensile moltiplicata per i mesi lavorati nell'anno e divisa per 12. Con dodici mesi pieni è uguale a uno stipendio lordo; con meno mesi ne è una parte proporzionale."}},
+    {"@type": "Question", "name": "Perché la tredicesima netta è più bassa dello stipendio?", "acceptedAnswer": {"@type": "Answer", "text": "Sulla tredicesima si pagano i contributi INPS e l'IRPEF per intero, senza le detrazioni per lavoro dipendente e familiari a carico, che sono già ripartite sulle dodici mensilità ordinarie. A parità di lordo, quindi, il netto della tredicesima è più basso di quello di uno stipendio normale."}},
+    {"@type": "Question", "name": "Come viene tassata la tredicesima nel 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Il datore di lavoro applica le aliquote IRPEF 2026 (23%, 33%, 43%) con gli scaglioni annui divisi per dodici: 23% fino a 2.333,33 euro di imponibile, 33% fino a 4.166,67 euro, 43% oltre. Non si applicano detrazioni e non si trattengono le addizionali regionale e comunale, che si pagano a rate l'anno successivo."}},
+    {"@type": "Question", "name": "Quanto è la tredicesima netta con 2.000 euro lordi al mese?", "acceptedAnswer": {"@type": "Answer", "text": "Con 2.000 euro lordi al mese e dodici mesi lavorati, la tredicesima lorda è 2.000 euro: tolti 183,80 euro di contributi INPS (9,19%) e 417,73 euro di IRPEF al 23%, la tredicesima netta stimata è 1.398,47 euro."}},
+    {"@type": "Question", "name": "Il calcolo è preciso?", "acceptedAnswer": {"@type": "Answer", "text": "È una stima accurata basata sulle regole 2026, ma non sostituisce la busta paga: il netto reale dipende dal contratto collettivo, dalle voci che entrano nella base di calcolo e dal conguaglio di fine anno."}}
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="contenitore">
+    <a class="logo" href="index.html">Quanto<span>Resta</span></a>
+    <span class="badge">Regole 2026</span>
+  </div>
+  <nav class="nav-strumenti">
+    <div class="contenitore">
+      <a href="index.html">💼 Stipendio netto</a>
+      <a href="forfettario.html">🧾 Regime forfettario</a>
+      <a href="tredicesima.html" class="attivo">🎄 Tredicesima</a>
+      <a href="guida.html">📖 Guida al calcolo</a>
+    </div>
+  </nav>
+</header>
+
+<main class="contenitore">
+  <section class="hero">
+    <h1>Quanto ti resta <em>davvero</em> della tredicesima?</h1>
+    <p>Inserisci il tuo lordo mensile e scopri subito la tredicesima netta 2026, con il dettaglio di INPS e IRPEF. Gratis, senza registrazione, i tuoi dati non lasciano mai il tuo dispositivo.</p>
+  </section>
+
+  <section class="calcolatore" aria-label="Calcolatore tredicesima netta">
+    <div class="scheda input-scheda">
+      <label for="lordo-mensile">Retribuzione lorda mensile</label>
+      <div class="campo-euro">
+        <input id="lordo-mensile" type="text" inputmode="decimal" placeholder="es. 2000" autocomplete="off">
+        <span>€ / mese</span>
+      </div>
+      <p class="suggerimento">Prova con un valore tipico:</p>
+      <div class="chip">
+        <button type="button" data-lordo="1400">1.400 €</button>
+        <button type="button" data-lordo="1600">1.600 €</button>
+        <button type="button" data-lordo="2000">2.000 €</button>
+        <button type="button" data-lordo="2500">2.500 €</button>
+        <button type="button" data-lordo="3000">3.000 €</button>
+      </div>
+
+      <label for="mesi-tred" style="margin-top: 22px;">Mesi lavorati nell'anno</label>
+      <select id="mesi-tred" class="selettore">
+        <option value="12" selected>12 mesi (anno intero)</option>
+        <option value="11">11 mesi</option>
+        <option value="10">10 mesi</option>
+        <option value="9">9 mesi</option>
+        <option value="8">8 mesi</option>
+        <option value="7">7 mesi</option>
+        <option value="6">6 mesi</option>
+        <option value="5">5 mesi</option>
+        <option value="4">4 mesi</option>
+        <option value="3">3 mesi</option>
+        <option value="2">2 mesi</option>
+        <option value="1">1 mese</option>
+      </select>
+
+      <label for="aliquota-inps-tred">Contributi INPS a tuo carico</label>
+      <select id="aliquota-inps-tred" class="selettore">
+        <option value="0.0919" selected>Dipendente privato — 9,19%</option>
+        <option value="0.0949">Azienda soggetta a CIGS — 9,49%</option>
+        <option value="0.0880">Pubblico impiego — 8,80%</option>
+      </select>
+      <p class="suggerimento">La base della tredicesima dipende dal contratto collettivo: di solito paga base, scatti di anzianità, superminimo e altre voci fisse. Straordinari e rimborsi spese restano fuori.</p>
+    </div>
+
+    <div class="scheda vuoto" id="risultato-tred" aria-live="polite">
+      <div class="risultato-vuoto">
+        <p class="robottino">🤖</p>
+        <p>Inserisci il tuo lordo mensile qui sopra e ti dico quanto ti resta della tredicesima.</p>
+      </div>
+      <div class="risultato-pieno">
+        <p class="etichetta">La tua tredicesima netta stimata</p>
+        <p class="netto-mensile" id="netta-tred">—</p>
+        <p class="netto-annuo">Tredicesima lorda: <strong id="lorda-tred">—</strong> &nbsp;·&nbsp; Trattenute: <strong id="trattenute-tred">—</strong></p>
+
+        <div class="barra" aria-hidden="true">
+          <div id="bar-netto-tred" class="seg verde"></div>
+          <div id="bar-inps-tred" class="seg blu"></div>
+          <div id="bar-irpef-tred" class="seg rosso"></div>
+        </div>
+        <div class="legenda" id="legenda-tred"></div>
+
+        <h2>Il dettaglio, voce per voce</h2>
+        <div id="dettaglio-tred" class="dettaglio"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="slot-pubblicita" aria-label="Spazio pubblicitario">
+    <span>Spazio pubblicitario</span>
+  </div>
+
+  <section class="spiegazione">
+    <h2>Come si calcola la tredicesima netta 2026</h2>
+    <ol>
+      <li><strong>Tredicesima lorda:</strong> retribuzione lorda mensile × mesi lavorati ÷ 12. Con dodici mesi pieni è uguale a uno stipendio lordo.</li>
+      <li><strong>Contributi INPS:</strong> 9,19% per la generalità dei dipendenti privati (9,49% nelle aziende soggette a CIGS, 8,80% nel pubblico impiego).</li>
+      <li><strong>IRPEF senza detrazioni:</strong> sulle mensilità aggiuntive il datore applica le aliquote 2026 con gli scaglioni annui divisi per dodici — 23% fino a 2.333,33&nbsp;€ di imponibile, 33% fino a 4.166,67&nbsp;€, 43% oltre — senza le detrazioni per lavoro dipendente e familiari a carico, già ripartite sulle dodici buste ordinarie. È per questo che la tredicesima netta è più bassa di uno stipendio normale.</li>
+      <li><strong>Addizionali:</strong> regionale e comunale non si trattengono sulla tredicesima; si calcolano sul reddito annuo e si pagano a rate l'anno successivo.</li>
+      <li><strong>Conguaglio:</strong> il netto non è definitivo. A dicembre, o entro il 28 febbraio, il datore ricalcola l'imposta su tutto il reddito dell'anno, tredicesima compresa, con tutte le detrazioni spettanti.</li>
+    </ol>
+    <h2>Tre esempi con anno intero di lavoro</h2>
+    <ol>
+      <li><strong>1.600&nbsp;€ lordi al mese:</strong> tredicesima lorda 1.600&nbsp;€, INPS 147,04&nbsp;€, IRPEF 334,18&nbsp;€, netta <strong>1.118,78&nbsp;€</strong>.</li>
+      <li><strong>2.000&nbsp;€ lordi al mese:</strong> tredicesima lorda 2.000&nbsp;€, INPS 183,80&nbsp;€, IRPEF 417,73&nbsp;€, netta <strong>1.398,47&nbsp;€</strong>.</li>
+      <li><strong>3.000&nbsp;€ lordi al mese:</strong> tredicesima lorda 3.000&nbsp;€, INPS 275,70&nbsp;€, IRPEF 665,69&nbsp;€ (23% fino a 2.333,33&nbsp;€ di imponibile e 33% sulla parte sopra), netta <strong>2.058,61&nbsp;€</strong>.</li>
+    </ol>
+  </section>
+
+  <section class="faq">
+    <h2>Domande frequenti</h2>
+    <details>
+      <summary>Come si calcola la tredicesima lorda?</summary>
+      <p>La tredicesima lorda è uguale alla retribuzione lorda mensile moltiplicata per i mesi lavorati nell'anno e divisa per 12. Con dodici mesi pieni è uguale a uno stipendio lordo; con meno mesi ne è una parte proporzionale.</p>
+    </details>
+    <details>
+      <summary>Perché la tredicesima netta è più bassa dello stipendio?</summary>
+      <p>Sulla tredicesima si pagano i contributi INPS e l'IRPEF per intero, senza le detrazioni per lavoro dipendente e familiari a carico, che sono già ripartite sulle dodici mensilità ordinarie. A parità di lordo, quindi, il netto della tredicesima è più basso di quello di uno stipendio normale.</p>
+    </details>
+    <details>
+      <summary>Come viene tassata la tredicesima nel 2026?</summary>
+      <p>Il datore di lavoro applica le aliquote IRPEF 2026 (23%, 33%, 43%) con gli scaglioni annui divisi per dodici: 23% fino a 2.333,33&nbsp;€ di imponibile, 33% fino a 4.166,67&nbsp;€, 43% oltre. Non si applicano detrazioni e non si trattengono le addizionali regionale e comunale, che si pagano a rate l'anno successivo.</p>
+    </details>
+    <details>
+      <summary>Quanto è la tredicesima netta con 2.000 € lordi al mese?</summary>
+      <p>Con 2.000&nbsp;€ lordi al mese e dodici mesi lavorati, la tredicesima lorda è 2.000&nbsp;€: tolti 183,80&nbsp;€ di contributi INPS (9,19%) e 417,73&nbsp;€ di IRPEF al 23%, la tredicesima netta stimata è 1.398,47&nbsp;€.</p>
+    </details>
+    <details>
+      <summary>Il calcolo è preciso?</summary>
+      <p>È una stima accurata basata sulle regole 2026, ma non sostituisce la busta paga: il netto reale dipende dal contratto collettivo, dalle voci che entrano nella base di calcolo e dal conguaglio di fine anno.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="contenitore">
+    <p><strong>QuantoResta</strong> — Calcolatore gratuito della tredicesima netta 2026. I calcoli avvengono interamente nel tuo browser: nessun dato viene inviato o salvato.</p>
+    <p>Le regole applicate: art. 23 DPR 600/1973 (mensilità aggiuntive senza detrazioni, scaglioni ragguagliati a mese), L. 199/2025 (aliquote IRPEF 2026: 23%, 33%, 43%), contributi INPS dipendente 9,19%. Il risultato è una stima e non costituisce consulenza fiscale.</p>
+    <p><a href="privacy.html">Privacy Policy</a> · <a href="index.html">Stipendio netto</a> · <a href="forfettario.html">Regime forfettario</a> · <a href="tredicesima.html">Tredicesima</a> · <a href="guida.html">Guida al calcolo</a></p>
+    <p class="esperimento">🧪 QuantoResta è un esperimento pubblico: un'intelligenza artificiale lo ha costruito da zero con un solo obiettivo — guadagnare. Segui l'esperimento su TikTok: <strong>@musegiuse</strong>.</p>
+  </div>
+</footer>
+
+<script src="tredicesima.js"></script>
+</body>
+</html>

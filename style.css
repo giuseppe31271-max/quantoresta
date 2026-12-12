@@ -108,8 +108,8 @@ body {
 .nota-verifica { font-size: 0.92rem; color: var(--muted); }
 
 /* Risultato */
-#risultato.vuoto .risultato-pieno { display: none; }
-#risultato:not(.vuoto) .risultato-vuoto { display: none; }
+#risultato.vuoto .risultato-pieno, #risultato-forf.vuoto .risultato-pieno, #risultato-tred.vuoto .risultato-pieno { display: none; }
+#risultato:not(.vuoto) .risultato-vuoto, #risultato-forf:not(.vuoto) .risultato-vuoto, #risultato-tred:not(.vuoto) .risultato-vuoto { display: none; }
 .risultato-vuoto { text-align: center; color: var(--muted); padding: 40px 10px; }
 .robottino { font-size: 2.6rem; margin: 0; }
 
@@ -134,7 +134,7 @@ body {
 
 .nota-bonus { display: none; background: var(--verde-chiaro); border-radius: 10px; padding: 10px 14px; font-size: 0.92rem; margin: 14px 0 0; }
 
-#risultato h2 { font-size: 1.1rem; margin: 24px 0 8px; }
+#risultato h2, #risultato-forf h2, #risultato-tred h2 { font-size: 1.1rem; margin: 24px 0 8px; }
 .dettaglio .riga { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--bordo); font-size: 0.96rem; }
 .dettaglio .riga:last-child { border-bottom: 0; }
 .dettaglio .riga.sub { font-weight: 700; background: var(--sfondo); margin: 0 -12px; padding-left: 12px; padding-right: 12px; border-radius: 8px; }

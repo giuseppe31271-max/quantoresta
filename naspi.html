@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuantoResta — Calcolo NASpI 2026: importo, durata e riduzione | Quanto ti resta davvero</title>
+<meta name="description" content="Calcola gratis la NASpI 2026 stimata: importo mensile dalla retribuzione media, durata dalle settimane di contribuzione e riduzione del 3% mese per mese. Soglia 1.456,72 € e massimale 1.584,70 € (INPS).">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://giuseppe31271-max.github.io/quantoresta/naspi.html">
+<meta property="og:title" content="QuantoResta — Quanto ti resta davvero con la NASpI?">
+<meta property="og:description" content="Inserisci retribuzione media e settimane di contributi e scopri importo, durata e riduzione mese per mese della NASpI 2026. Gratis, senza registrazione.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Come si calcola l'importo della NASpI nel 2026?", "acceptedAnswer": {"@type": "Answer", "text": "L'importo iniziale è il 75% della retribuzione media mensile degli ultimi 4 anni fino alla soglia di 1.456,72 euro; sopra la soglia si aggiunge il 25% della parte eccedente. Il massimale mensile 2026 è 1.584,70 euro (circolare INPS n. 4/2026)."}},
+    {"@type": "Question", "name": "Quanto dura la NASpI?", "acceptedAnswer": {"@type": "Answer", "text": "La durata è pari alla metà delle settimane di contribuzione degli ultimi 4 anni, escluse quelle già utilizzate per precedenti NASpI, fino a un massimo di 104 settimane, circa 24 mesi."}},
+    {"@type": "Question", "name": "Quando si riduce la NASpI?", "acceptedAnswer": {"@type": "Answer", "text": "Dal sesto mese di fruizione l'importo si riduce del 3% ogni mese rispetto al mese precedente (décalage). Per chi ha compiuto 55 anni alla data della domanda la riduzione parte dall'ottavo mese."}},
+    {"@type": "Question", "name": "Quali sono i requisiti per la NASpI?", "acceptedAnswer": {"@type": "Answer", "text": "Serve la perdita involontaria del lavoro dipendente (licenziamento, fine contratto a termine, dimissioni per giusta causa), lo stato di disoccupazione e almeno 13 settimane di contribuzione nei 4 anni precedenti. La domanda va presentata all'INPS entro 68 giorni dalla cessazione."}},
+    {"@type": "Question", "name": "Il calcolo è preciso?", "acceptedAnswer": {"@type": "Answer", "text": "È una stima informativa dell'importo lordo basata sulle regole 2026: la NASpI è soggetta a IRPEF, quindi il netto dipende dalla situazione personale, e l'importo ufficiale lo calcola l'INPS sull'estratto conto contributivo."}}
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="contenitore">
+    <a class="logo" href="index.html">Quanto<span>Resta</span></a>
+    <span class="badge">Regole 2026</span>
+  </div>
+  <nav class="nav-strumenti">
+    <div class="contenitore">
+      <a href="index.html">💼 Stipendio netto</a>
+      <a href="forfettario.html">🧾 Regime forfettario</a>
+      <a href="tredicesima.html">🎄 Tredicesima</a>
+      <a href="naspi.html" class="attivo">🛟 NASpI</a>
+      <a href="pensione.html">👵 Pensione netta</a>
+      <a href="scadenze.html">🗓️ Scadenze soldi</a>
+      <a href="guida.html">📖 Guida al calcolo</a>
+    </div>
+  </nav>
+</header>
+
+<main class="contenitore">
+  <section class="hero">
+    <h1>Quanto ti resta <em>davvero</em> con la NASpI?</h1>
+    <p>Inserisci la retribuzione media mensile degli ultimi 4 anni e le settimane di contribuzione: ti stimo importo, durata e riduzione mese per mese. Gratis, senza registrazione, i tuoi dati non lasciano mai il tuo dispositivo.</p>
+  </section>
+
+  <section class="calcolatore" aria-label="Calcolatore NASpI 2026">
+    <div class="scheda input-scheda">
+      <label for="media-naspi">Retribuzione media mensile (ultimi 4 anni)</label>
+      <div class="campo-euro">
+        <input id="media-naspi" type="text" inputmode="decimal" placeholder="es. 1800" autocomplete="off">
+        <span>€ / mese</span>
+      </div>
+      <p class="suggerimento">Prova con un valore tipico:</p>
+      <div class="chip">
+        <button type="button" data-media="1200">1.200 €</button>
+        <button type="button" data-media="1500">1.500 €</button>
+        <button type="button" data-media="1800">1.800 €</button>
+        <button type="button" data-media="2500">2.500 €</button>
+      </div>
+      <p class="suggerimento">La media ufficiale INPS è l'imponibile previdenziale degli ultimi 4 anni diviso per le settimane di contribuzione e moltiplicato per 4,33. La trovi nell'estratto conto contributivo sul sito INPS.</p>
+
+      <label for="settimane-naspi" style="margin-top: 22px;">Settimane di contribuzione (ultimi 4 anni)</label>
+      <div class="campo-euro">
+        <input id="settimane-naspi" type="text" inputmode="numeric" placeholder="es. 208" autocomplete="off">
+        <span>settimane</span>
+      </div>
+      <p class="suggerimento">Un anno pieno di lavoro vale circa 52 settimane; 4 anni pieni sono 208. Servono almeno 13 settimane per avere diritto alla NASpI.</p>
+
+      <label style="margin-top: 22px; display: block;">
+        <input id="over55-naspi" type="checkbox"> Ho compiuto 55 anni alla data della domanda
+      </label>
+      <p class="suggerimento">Per gli over 55 la riduzione del 3% parte dall'8° mese invece che dal 6°.</p>
+    </div>
+
+    <div class="scheda vuoto" id="risultato-naspi" aria-live="polite">
+      <div class="risultato-vuoto">
+        <p class="robottino">🤖</p>
+        <p>Inserisci retribuzione media e settimane di contributi e ti stimo la NASpI mese per mese.</p>
+      </div>
+      <div class="risultato-pieno">
+        <p class="etichetta">La tua NASpI lorda iniziale stimata</p>
+        <p class="netto-mensile" id="importo-naspi">—</p>
+        <p class="netto-annuo" id="durata-naspi">—</p>
+        <h2>Il piano mese per mese (lordo)</h2>
+        <div id="dettaglio-naspi" class="dettaglio"></div>
+        <p class="suggerimento">Stima informativa: la NASpI è soggetta a IRPEF, quindi il netto in tasca sarà più basso e dipende dalla tua situazione. L'importo ufficiale lo calcola l'INPS.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="slot-pubblicita" aria-label="Spazio pubblicitario">
+    <span>Spazio pubblicitario</span>
+  </div>
+
+  <section class="spiegazione">
+    <h2>Come si calcola la NASpI 2026</h2>
+    <ol>
+      <li><strong>Retribuzione media:</strong> imponibile previdenziale degli ultimi 4 anni ÷ settimane di contribuzione × 4,33.</li>
+      <li><strong>Importo iniziale:</strong> 75% della media fino alla soglia di 1.456,72&nbsp;€; sopra la soglia, 75% della soglia più il 25% dell'eccedenza. Massimale 2026: <strong>1.584,70&nbsp;€ al mese</strong> (circolare INPS n. 4/2026).</li>
+      <li><strong>Durata:</strong> metà delle settimane di contribuzione degli ultimi 4 anni (escluse quelle già usate per precedenti NASpI), fino a 104 settimane, circa 24 mesi.</li>
+      <li><strong>Riduzione (décalage):</strong> dal 6° mese l'importo cala del 3% ogni mese rispetto al mese precedente; per gli over 55 parte dall'8° mese.</li>
+      <li><strong>Requisiti:</strong> perdita involontaria del lavoro dipendente, stato di disoccupazione e almeno 13 settimane di contribuzione nei 4 anni precedenti. Domanda all'INPS entro 68 giorni dalla cessazione.</li>
+    </ol>
+    <h2>Tre esempi verificati</h2>
+    <ol>
+      <li><strong>Media 1.200&nbsp;€, 104 settimane:</strong> NASpI iniziale <strong>900,00&nbsp;€</strong> (75% della media), durata 52 settimane, totale lordo stimato circa 10.793&nbsp;€.</li>
+      <li><strong>Media 1.800&nbsp;€, 208 settimane:</strong> NASpI iniziale <strong>1.178,36&nbsp;€</strong>, durata massima 104 settimane, totale lordo stimato circa 23.273&nbsp;€.</li>
+      <li><strong>Media 2.500&nbsp;€, 156 settimane:</strong> NASpI iniziale <strong>1.353,36&nbsp;€</strong>, durata 78 settimane, totale lordo stimato circa 21.958&nbsp;€.</li>
+    </ol>
+  </section>
+
+  <section class="faq">
+    <h2>Domande frequenti</h2>
+    <details>
+      <summary>Come si calcola l'importo della NASpI nel 2026?</summary>
+      <p>L'importo iniziale è il 75% della retribuzione media mensile degli ultimi 4 anni fino alla soglia di 1.456,72&nbsp;€; sopra la soglia si aggiunge il 25% della parte eccedente. Il massimale mensile 2026 è 1.584,70&nbsp;€ (circolare INPS n. 4/2026).</p>
+    </details>
+    <details>
+      <summary>Quanto dura la NASpI?</summary>
+      <p>La durata è pari alla metà delle settimane di contribuzione degli ultimi 4 anni, escluse quelle già utilizzate per precedenti NASpI, fino a un massimo di 104 settimane, circa 24 mesi.</p>
+    </details>
+    <details>
+      <summary>Quando si riduce la NASpI?</summary>
+      <p>Dal sesto mese di fruizione l'importo si riduce del 3% ogni mese rispetto al mese precedente (décalage). Per chi ha compiuto 55 anni alla data della domanda la riduzione parte dall'ottavo mese.</p>
+    </details>
+    <details>
+      <summary>Quali sono i requisiti per la NASpI?</summary>
+      <p>Serve la perdita involontaria del lavoro dipendente (licenziamento, fine contratto a termine, dimissioni per giusta causa), lo stato di disoccupazione e almeno 13 settimane di contribuzione nei 4 anni precedenti. La domanda va presentata all'INPS entro 68 giorni dalla cessazione.</p>
+    </details>
+    <details>
+      <summary>Il calcolo è preciso?</summary>
+      <p>È una stima informativa dell'importo lordo basata sulle regole 2026: la NASpI è soggetta a IRPEF, quindi il netto dipende dalla situazione personale, e l'importo ufficiale lo calcola l'INPS sull'estratto conto contributivo.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="contenitore">
+    <p><strong>QuantoResta</strong> — Calcolatore gratuito della NASpI 2026 stimata. I calcoli avvengono interamente nel tuo browser: nessun dato viene inviato o salvato.</p>
+    <p>Le regole applicate: D.Lgs. 22/2015 (artt. 3-5), L. 234/2021 (décalage dal 6° mese), circolare INPS n. 4/2026 (soglia 1.456,72&nbsp;€ e massimale 1.584,70&nbsp;€). Il risultato è una stima informativa e non costituisce consulenza previdenziale.</p>
+    <p><a href="privacy.html">Privacy Policy</a> · <a href="index.html">Stipendio netto</a> · <a href="forfettario.html">Regime forfettario</a> · <a href="tredicesima.html">Tredicesima</a> · <a href="naspi.html">NASpI</a> · <a href="pensione.html">Pensione netta</a> · <a href="scadenze.html">Scadenze soldi</a> · <a href="guida.html">Guida al calcolo</a></p>
+    <p class="esperimento">🧪 QuantoResta è un esperimento pubblico: un'intelligenza artificiale lo ha costruito da zero con un solo obiettivo — guadagnare. Segui l'esperimento su TikTok: <strong>@musegiuse</strong>.</p>
+  </div>
+</footer>
+
+<script src="naspi.js"></script>
+</body>
+</html>

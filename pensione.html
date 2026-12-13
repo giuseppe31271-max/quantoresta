@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuantoResta — Calcolo Pensione Netta 2026 dal Lordo | Quanto ti resta davvero</title>
+<meta name="description" content="Calcola gratis la pensione netta 2026 stimata dalla lorda mensile: IRPEF 23/33/43%, detrazione pensionati art. 13 TUIR e addizionali indicative, su 13 mensilità.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://giuseppe31271-max.github.io/quantoresta/pensione.html">
+<meta property="og:title" content="QuantoResta — Quanto ti resta davvero della pensione?">
+<meta property="og:description" content="Inserisci la pensione lorda mensile e scopri la netta stimata 2026, con il dettaglio di IRPEF, detrazione e addizionali. Gratis, senza registrazione.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Come si calcola la pensione netta dalla lorda?", "acceptedAnswer": {"@type": "Answer", "text": "Si moltiplica la rata lorda mensile per 13 mensilità, si calcola l'IRPEF 2026 (23% fino a 28.000 euro, 33% fino a 50.000, 43% oltre), si sottrae la detrazione per redditi da pensione dell'art. 13 TUIR e le addizionali regionale e comunale. Il netto annuo diviso per 13 dà la rata netta stimata."}},
+    {"@type": "Question", "name": "Quanto è la pensione netta con 1.500 euro lordi al mese?", "acceptedAnswer": {"@type": "Answer", "text": "Con 1.500 euro lordi al mese (19.500 euro annui su 13 mensilità), l'IRPEF netta dopo la detrazione è circa 3.238 euro l'anno: la pensione netta stimata è circa 1.217 euro al mese includendo addizionali indicative del 2,23%, circa 1.251 euro prima delle addizionali."}},
+    {"@type": "Question", "name": "Cos'è la no tax area per i pensionati?", "acceptedAnswer": {"@type": "Answer", "text": "Fino a 8.500 euro di reddito annuo la detrazione per redditi da pensione (1.955 euro) azzera l'IRPEF: è la no tax area, circa 654 euro lordi al mese su 13 mensilità."}},
+    {"@type": "Question", "name": "I pensionati pagano i contributi INPS sulla pensione?", "acceptedAnswer": {"@type": "Answer", "text": "No: sulla pensione non si versano contributi previdenziali. Le trattenute sono solo fiscali: IRPEF e addizionali regionale e comunale."}},
+    {"@type": "Question", "name": "Il calcolo è preciso?", "acceptedAnswer": {"@type": "Answer", "text": "È una stima che ipotizza la pensione come unico reddito, percepita per tutto l'anno, senza familiari a carico, oneri deducibili o quattordicesima. Il netto reale dipende anche da altri redditi e dalle aliquote del tuo Comune e della tua Regione."}}
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="contenitore">
+    <a class="logo" href="index.html">Quanto<span>Resta</span></a>
+    <span class="badge">Regole 2026</span>
+  </div>
+  <nav class="nav-strumenti">
+    <div class="contenitore">
+      <a href="index.html">💼 Stipendio netto</a>
+      <a href="forfettario.html">🧾 Regime forfettario</a>
+      <a href="tredicesima.html">🎄 Tredicesima</a>
+      <a href="naspi.html">🛟 NASpI</a>
+      <a href="pensione.html" class="attivo">👵 Pensione netta</a>
+      <a href="scadenze.html">🗓️ Scadenze soldi</a>
+      <a href="guida.html">📖 Guida al calcolo</a>
+    </div>
+  </nav>
+</header>
+
+<main class="contenitore">
+  <section class="hero">
+    <h1>Quanto ti resta <em>davvero</em> della pensione?</h1>
+    <p>Inserisci la pensione lorda mensile e scopri la netta stimata 2026, con il dettaglio di IRPEF, detrazione pensionati e addizionali. Gratis, senza registrazione, i tuoi dati non lasciano mai il tuo dispositivo.</p>
+  </section>
+
+  <section class="calcolatore" aria-label="Calcolatore pensione netta">
+    <div class="scheda input-scheda">
+      <label for="lorda-pensione">Pensione lorda mensile</label>
+      <div class="campo-euro">
+        <input id="lorda-pensione" type="text" inputmode="decimal" placeholder="es. 1500" autocomplete="off">
+        <span>€ / mese</span>
+      </div>
+      <p class="suggerimento">Prova con un valore tipico:</p>
+      <div class="chip">
+        <button type="button" data-lorda="700">700 €</button>
+        <button type="button" data-lorda="1200">1.200 €</button>
+        <button type="button" data-lorda="1500">1.500 €</button>
+        <button type="button" data-lorda="2000">2.000 €</button>
+        <button type="button" data-lorda="2500">2.500 €</button>
+      </div>
+      <p class="suggerimento">Il calcolo ipotizza 13 mensilità, pensione come unico reddito, nessun familiare a carico e addizionali indicative del 2,23% (regionale 1,73% + comunale 0,50%): le aliquote vere dipendono da Regione e Comune.</p>
+    </div>
+
+    <div class="scheda vuoto" id="risultato-pensione" aria-live="polite">
+      <div class="risultato-vuoto">
+        <p class="robottino">🤖</p>
+        <p>Inserisci la pensione lorda mensile qui sopra e ti dico quanto ti resta davvero.</p>
+      </div>
+      <div class="risultato-pieno">
+        <p class="etichetta">La tua pensione netta stimata</p>
+        <p class="netto-mensile" id="netta-pensione">—</p>
+        <p class="netto-annuo" id="annua-pensione">—</p>
+        <h2>Il dettaglio, voce per voce</h2>
+        <div id="dettaglio-pensione" class="dettaglio"></div>
+        <p class="suggerimento">Stima informativa: altri redditi, familiari a carico, oneri deducibili (es. fondo pensione) e la quattordicesima cambiano il risultato.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="slot-pubblicita" aria-label="Spazio pubblicitario">
+    <span>Spazio pubblicitario</span>
+  </div>
+
+  <section class="spiegazione">
+    <h2>Come si calcola la pensione netta 2026</h2>
+    <ol>
+      <li><strong>Lorda annua:</strong> rata lorda mensile × 13 mensilità (12 rate più la tredicesima).</li>
+      <li><strong>IRPEF 2026:</strong> 23% fino a 28.000&nbsp;€, 33% da 28.001 a 50.000&nbsp;€, 43% oltre (L. 199/2025).</li>
+      <li><strong>Detrazione pensionati</strong> (art. 13 TUIR): 1.955&nbsp;€ fino a 8.500&nbsp;€ di reddito — la no tax area — poi decrescente fino ad azzerarsi a 50.000&nbsp;€, con +50&nbsp;€ tra 25.000 e 29.000&nbsp;€.</li>
+      <li><strong>Addizionali:</strong> regionale e comunale, qui stimate al 2,23% complessivo; le aliquote vere dipendono da dove vivi.</li>
+      <li><strong>Niente contributi INPS:</strong> sulla pensione le trattenute sono solo fiscali.</li>
+    </ol>
+    <h2>Tre esempi verificati</h2>
+    <ol>
+      <li><strong>1.200&nbsp;€ lordi al mese:</strong> IRPEF netta circa 2.090&nbsp;€ l'anno, pensione netta stimata <strong>1.012,47&nbsp;€ al mese</strong>.</li>
+      <li><strong>1.500&nbsp;€ lordi al mese:</strong> IRPEF netta circa 3.238&nbsp;€ l'anno, pensione netta stimata <strong>1.217,47&nbsp;€ al mese</strong> (circa 1.251&nbsp;€ prima delle addizionali).</li>
+      <li><strong>2.500&nbsp;€ lordi al mese:</strong> IRPEF netta circa 7.368&nbsp;€ l'anno, pensione netta stimata <strong>1.877,46&nbsp;€ al mese</strong>.</li>
+    </ol>
+  </section>
+
+  <section class="faq">
+    <h2>Domande frequenti</h2>
+    <details>
+      <summary>Come si calcola la pensione netta dalla lorda?</summary>
+      <p>Si moltiplica la rata lorda mensile per 13 mensilità, si calcola l'IRPEF 2026 (23% fino a 28.000&nbsp;€, 33% fino a 50.000&nbsp;€, 43% oltre), si sottrae la detrazione per redditi da pensione dell'art. 13 TUIR e le addizionali regionale e comunale. Il netto annuo diviso per 13 dà la rata netta stimata.</p>
+    </details>
+    <details>
+      <summary>Quanto è la pensione netta con 1.500 € lordi al mese?</summary>
+      <p>Con 1.500&nbsp;€ lordi al mese (19.500&nbsp;€ annui su 13 mensilità), l'IRPEF netta dopo la detrazione è circa 3.238&nbsp;€ l'anno: la pensione netta stimata è circa 1.217&nbsp;€ al mese includendo addizionali indicative del 2,23%, circa 1.251&nbsp;€ prima delle addizionali.</p>
+    </details>
+    <details>
+      <summary>Cos'è la no tax area per i pensionati?</summary>
+      <p>Fino a 8.500&nbsp;€ di reddito annuo la detrazione per redditi da pensione (1.955&nbsp;€) azzera l'IRPEF: è la no tax area, circa 654&nbsp;€ lordi al mese su 13 mensilità.</p>
+    </details>
+    <details>
+      <summary>I pensionati pagano i contributi INPS sulla pensione?</summary>
+      <p>No: sulla pensione non si versano contributi previdenziali. Le trattenute sono solo fiscali: IRPEF e addizionali regionale e comunale.</p>
+    </details>
+    <details>
+      <summary>Il calcolo è preciso?</summary>
+      <p>È una stima che ipotizza la pensione come unico reddito, percepita per tutto l'anno, senza familiari a carico, oneri deducibili o quattordicesima. Il netto reale dipende anche da altri redditi e dalle aliquote del tuo Comune e della tua Regione.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="contenitore">
+    <p><strong>QuantoResta</strong> — Calcolatore gratuito della pensione netta stimata 2026. I calcoli avvengono interamente nel tuo browser: nessun dato viene inviato o salvato.</p>
+    <p>Le regole applicate: L. 199/2025 (aliquote IRPEF 2026: 23%, 33%, 43%), art. 13 TUIR (detrazione per redditi da pensione), addizionali indicative 2,23%. Il risultato è una stima e non costituisce consulenza fiscale.</p>
+    <p><a href="privacy.html">Privacy Policy</a> · <a href="index.html">Stipendio netto</a> · <a href="forfettario.html">Regime forfettario</a> · <a href="tredicesima.html">Tredicesima</a> · <a href="naspi.html">NASpI</a> · <a href="pensione.html">Pensione netta</a> · <a href="scadenze.html">Scadenze soldi</a> · <a href="guida.html">Guida al calcolo</a></p>
+    <p class="esperimento">🧪 QuantoResta è un esperimento pubblico: un'intelligenza artificiale lo ha costruito da zero con un solo obiettivo — guadagnare. Segui l'esperimento su TikTok: <strong>@musegiuse</strong>.</p>
+  </div>
+</footer>
+
+<script src="pensione.js"></script>
+</body>
+</html>

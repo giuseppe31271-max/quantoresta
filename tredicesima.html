@@ -53,12 +53,30 @@
 
   <section class="calcolatore" aria-label="Calcolatore tredicesima netta">
     <div class="scheda input-scheda">
-      <label for="lordo-mensile">Retribuzione lorda mensile</label>
+      <div class="guida-rapida">
+        <p><strong>Non sai da dove iniziare?</strong> Ti serve il tuo stipendio lordo di un mese normale, prima delle trattenute.</p>
+        <p>Se non lo sai, carica la busta paga qui sotto: leggo io i numeri, senza che il file lasci il tuo telefono.</p>
+      </div>
+      <div class="busta-paga" data-busta-paga data-pagina="tredicesima">
+        <h2>📄 Hai la busta paga sotto mano? Caricala, leggo io i numeri</h2>
+        <p>PDF oppure foto: trovo i valori, te li mostro e li usi solo se li confermi tu.</p>
+        <p class="privacy-forte">🔒 Il file resta sul tuo telefono/computer: non viene inviato da nessuna parte, non viene salvato e nessuno lo vede.</p>
+        <label class="busta-btn" for="file-busta-tred">Carica la tua busta paga</label>
+        <input type="file" id="file-busta-tred" accept="application/pdf,image/*">
+        <div class="busta-stato" hidden></div>
+        <div class="busta-conferma" hidden></div>
+      </div>
+
+      <label for="lordo-mensile">Il tuo stipendio lordo di un mese normale</label>
       <div class="campo-euro">
-        <input id="lordo-mensile" type="text" inputmode="decimal" placeholder="es. 2000" autocomplete="off">
+        <input id="lordo-mensile" type="text" inputmode="decimal" placeholder="es. 2000" autocomplete="off" value="2000">
         <span>€ / mese</span>
       </div>
-      <p class="suggerimento">Prova con un valore tipico:</p>
+      <details class="aiuto"><summary>Dove trovo questo numero?</summary>
+        <p>In busta paga cerca <strong>«totale competenze»</strong> o <strong>«imponibile INPS»</strong>: è lo stipendio prima di INPS e tasse, non quello che ti arriva sul conto. Se hai solo la RAL annua, dividila per 13 (es. 26.000 € ÷ 13 = 2.000 €).</p>
+      </details>
+      <p class="esempio-nota">Il campo è già compilato con un esempio (2.000 €): cambia il numero con il tuo e il risultato si aggiorna subito.</p>
+      <p class="suggerimento">Oppure prova con un valore tipico:</p>
       <div class="chip">
         <button type="button" data-lordo="1400">1.400 €</button>
         <button type="button" data-lordo="1600">1.600 €</button>
@@ -67,7 +85,7 @@
         <button type="button" data-lordo="3000">3.000 €</button>
       </div>
 
-      <label for="mesi-tred" style="margin-top: 22px;">Mesi lavorati nell'anno</label>
+      <label for="mesi-tred" style="margin-top: 22px;">Da quanti mesi lavori in questa azienda, quest'anno?</label>
       <select id="mesi-tred" class="selettore">
         <option value="12" selected>12 mesi (anno intero)</option>
         <option value="11">11 mesi</option>
@@ -83,12 +101,19 @@
         <option value="1">1 mese</option>
       </select>
 
-      <label for="aliquota-inps-tred">Contributi INPS a tuo carico</label>
+      <details class="aiuto"><summary>Perché me lo chiedi?</summary>
+        <p>La tredicesima matura mese per mese: se hai iniziato a luglio, a dicembre hai circa metà tredicesima. Se lavori lì da prima di gennaio, lascia 12.</p>
+      </details>
+
+      <label for="aliquota-inps-tred" style="margin-top: 22px;">Contributi INPS a tuo carico</label>
       <select id="aliquota-inps-tred" class="selettore">
         <option value="0.0919" selected>Dipendente privato — 9,19%</option>
         <option value="0.0949">Azienda soggetta a CIGS — 9,49%</option>
         <option value="0.0880">Pubblico impiego — 8,80%</option>
       </select>
+      <details class="aiuto"><summary>Dove trovo questo numero?</summary>
+        <p>Quasi tutti i dipendenti privati pagano il <strong>9,19%</strong>: se non sai, lascia quello. Il 9,49% vale solo in aziende soggette a CIGS, l'8,80% per il pubblico impiego.</p>
+      </details>
       <p class="suggerimento">La base della tredicesima dipende dal contratto collettivo: di solito paga base, scatti di anzianità, superminimo e altre voci fisse. Straordinari e rimborsi spese restano fuori.</p>
     </div>
 
@@ -171,5 +196,6 @@
 </footer>
 
 <script src="tredicesima.js"></script>
+<script src="busta-paga.js"></script>
 </body>
 </html>

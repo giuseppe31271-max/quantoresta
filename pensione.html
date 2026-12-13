@@ -53,12 +53,21 @@
 
   <section class="calcolatore" aria-label="Calcolatore pensione netta">
     <div class="scheda input-scheda">
-      <label for="lorda-pensione">Pensione lorda mensile</label>
+      <div class="guida-rapida">
+        <p><strong>Non sai da dove iniziare?</strong> Ti serve un solo numero: la pensione lorda di un mese, prima delle tasse.</p>
+        <p>La trovi sul cedolino pensione INPS, alla voce «pensione lorda» o «importo lordo».</p>
+      </div>
+
+      <label for="lorda-pensione">La tua pensione lorda di un mese, prima delle tasse</label>
       <div class="campo-euro">
-        <input id="lorda-pensione" type="text" inputmode="decimal" placeholder="es. 1500" autocomplete="off">
+        <input id="lorda-pensione" type="text" inputmode="decimal" placeholder="es. 1500" autocomplete="off" value="1500">
         <span>€ / mese</span>
       </div>
-      <p class="suggerimento">Prova con un valore tipico:</p>
+      <details class="aiuto"><summary>Dove trovo questo numero?</summary>
+        <p>Sul <strong>cedolino pensione INPS</strong> (sito INPS o app INPS Mobile, con SPID) cerca «pensione lorda» o «importo lordo»: è la pensione prima di IRPEF e addizionali, non quella che ti arriva sul conto. Se stai ancora lavorando e vuoi solo farti un'idea, prova con i valori tipici qui sotto.</p>
+      </details>
+      <p class="esempio-nota">Il campo è già compilato con un esempio (1.500 €): cambia il numero con il tuo e il risultato si aggiorna subito.</p>
+      <p class="suggerimento">Oppure prova con un valore tipico:</p>
       <div class="chip">
         <button type="button" data-lorda="700">700 €</button>
         <button type="button" data-lorda="1200">1.200 €</button>

@@ -55,12 +55,30 @@
 
   <section class="calcolatore" aria-label="Calcolatore stipendio netto">
     <div class="scheda input-scheda">
-      <label for="ral">Retribuzione annua lorda (RAL)</label>
+      <div class="guida-rapida">
+        <p><strong>Non sai da dove iniziare?</strong> Ti serve un solo numero: quanto guadagni in un anno prima delle tasse. Si chiama RAL.</p>
+        <p>Se non lo sai, carica la busta paga qui sotto: leggo io i numeri, senza che il file lasci il tuo telefono.</p>
+      </div>
+      <div class="busta-paga" data-busta-paga data-pagina="index">
+        <h2>📄 Hai la busta paga sotto mano? Caricala, leggo io i numeri</h2>
+        <p>PDF oppure foto: trovo i valori, te li mostro e li usi solo se li confermi tu.</p>
+        <p class="privacy-forte">🔒 Il file resta sul tuo telefono/computer: non viene inviato da nessuna parte, non viene salvato e nessuno lo vede.</p>
+        <label class="busta-btn" for="file-busta-index">Carica la tua busta paga</label>
+        <input type="file" id="file-busta-index" accept="application/pdf,image/*">
+        <div class="busta-stato" hidden></div>
+        <div class="busta-conferma" hidden></div>
+      </div>
+
+      <label for="ral">Quanto guadagni in un anno, prima delle tasse? (RAL)</label>
       <div class="campo-euro">
-        <input id="ral" type="text" inputmode="decimal" placeholder="es. 30000" autocomplete="off">
+        <input id="ral" type="text" inputmode="decimal" placeholder="es. 30000" autocomplete="off" value="30000">
         <span>€ / anno</span>
       </div>
-      <p class="suggerimento">Prova con un valore tipico:</p>
+      <details class="aiuto"><summary>Dove trovo questo numero?</summary>
+        <p>È la <strong>retribuzione annua lorda</strong>: la trovi sul contratto di lavoro, oppure in busta paga vicino alla scritta «RAL» o «retribuzione annua lorda». Se hai solo il lordo mensile, moltiplicalo per le mensilità (di solito 13): es. 2.300 € × 13 = 29.900 € di RAL.</p>
+      </details>
+      <p class="esempio-nota">Il campo è già compilato con un esempio (30.000 €): cambia il numero con il tuo e il risultato si aggiorna subito.</p>
+      <p class="suggerimento">Oppure prova con un valore tipico:</p>
       <div class="chip">
         <button type="button" data-ral="20000">20.000 €</button>
         <button type="button" data-ral="25000">25.000 €</button>
@@ -71,10 +89,14 @@
       </div>
 
       <fieldset class="mensilita">
-        <legend>Mensilità</legend>
+        <legend>Quante volte l'anno ti pagano lo stipendio?</legend>
         <label><input type="radio" name="mensilita" value="13" checked> 13 mensilità</label>
         <label><input type="radio" name="mensilita" value="14"> 14 mensilità</label>
       </fieldset>
+
+      <details class="aiuto"><summary>Dove trovo questo numero?</summary>
+        <p>Quasi tutti hanno <strong>13 mensilità</strong>: i 12 stipendi più la tredicesima a dicembre. Alcuni contratti (es. commercio, turismo) ne hanno 14, con un extra a giugno-luglio. Se non sei sicuro, lascia 13.</p>
+      </details>
 
       <button type="button" id="toggle-avanzate" class="link-btn">Opzioni avanzate: familiari a carico e addizionali ▼</button>
       <div id="opzioni-avanzate" class="avanzate">
@@ -204,5 +226,6 @@
 </footer>
 
 <script src="app.js"></script>
+<script src="busta-paga.js"></script>
 </body>
 </html>

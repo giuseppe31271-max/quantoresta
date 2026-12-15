@@ -258,6 +258,10 @@ if (typeof document !== 'undefined') {
 
   function render(r) {
     $('netto-mensile').textContent = fmt.format(r.nettoMensile);
+    const rapido = $('netto-rapido');
+    if (rapido) rapido.textContent = fmt.format(r.nettoMensile) + ' / mese';
+    const rapidoAnnuo = $('netto-rapido-annuo');
+    if (rapidoAnnuo) rapidoAnnuo.textContent = 'Netto annuo stimato ' + fmt.format(r.nettoAnnuo) + ' · RAL ' + fmt.format(r.ral) + ' · ' + r.mensilita + ' mensilità';
     $('netto-annuo').textContent = fmt.format(r.nettoAnnuo);
     $('lordo-mensile').textContent = fmt.format(r.lordoMensile);
     $('cuneo').textContent = r.cuneoPercentuale.toLocaleString('it-IT', { maximumFractionDigits: 1 }) + ' %';
@@ -368,6 +372,15 @@ if (typeof document !== 'undefined') {
       });
       if (coniuge) coniuge.addEventListener('change', aggiornaInverso);
     }
+    document.querySelectorAll('[data-vai]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const dove = btn.getAttribute('data-vai');
+        const target = dove === 'busta' ? $('busta-paga-box') : dove === 'netto' ? $('calcolatore-inverso') : $('ral');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const focus = dove === 'netto' ? $('netto-desiderato') : dove === 'ral' ? $('ral') : null;
+        if (focus) setTimeout(() => focus.focus({ preventScroll: true }), 450);
+      });
+    });
     aggiorna();
     aggiornaInverso();
   });

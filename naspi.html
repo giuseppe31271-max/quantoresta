@@ -11,6 +11,12 @@
 <meta property="og:description" content="Inserisci retribuzione media e settimane di contributi e scopri importo, durata e riduzione mese per mese della NASpI 2026. Gratis, senza registrazione.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#15803d">
+<meta property="og:url" content="https://giuseppe31271-max.github.io/quantoresta/">
+<meta property="og:image" content="https://giuseppe31271-max.github.io/quantoresta/og-image.svg">
+<meta property="og:image:alt" content="QuantoResta — quanto ti resta davvero?">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
 {
@@ -48,7 +54,8 @@
 <main class="contenitore">
   <section class="hero">
     <h1>Quanto ti resta <em>davvero</em> con la NASpI?</h1>
-    <p>Inserisci la retribuzione media mensile degli ultimi 4 anni e le settimane di contribuzione: ti stimo importo, durata e riduzione mese per mese. Gratis, senza registrazione, i tuoi dati non lasciano mai il tuo dispositivo.</p>
+    <p>Importo, durata e calo mese per mese in 10 secondi. Gratis, senza registrazione, dati solo sul tuo dispositivo.</p>
+    <p class="fiducia-inline">✅ Regole NASpI 2026 aggiornate al 15 dicembre 2026 · Fonte: <a href="https://www.inps.it/content/inps-site/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.50593.naspi-indennit-mensile-di-disoccupazione.html" rel="noopener">INPS — NASpI</a> · Stima lorda, non consulenza previdenziale.</p>
   </section>
 
   <section class="calcolatore" aria-label="Calcolatore NASpI 2026">
@@ -111,14 +118,12 @@
         <p class="netto-annuo" id="durata-naspi">—</p>
         <h2>Il piano mese per mese (lordo)</h2>
         <div id="dettaglio-naspi" class="dettaglio"></div>
+        <p class="disclaimer-risultato">Stima lorda con regole INPS 2026 aggiornate al 15 dicembre 2026: la NASpI è soggetta a IRPEF e l'importo ufficiale lo calcola l'INPS. Non è consulenza previdenziale.</p>
+        <div class="condividi" data-condividi="naspi"></div>
         <p class="suggerimento">Stima informativa: la NASpI è soggetta a IRPEF, quindi il netto in tasca sarà più basso e dipende dalla tua situazione. L'importo ufficiale lo calcola l'INPS.</p>
       </div>
     </div>
   </section>
-
-  <div class="slot-pubblicita" aria-label="Spazio pubblicitario">
-    <span>Spazio pubblicitario</span>
-  </div>
 
   <section class="spiegazione">
     <h2>Come si calcola la NASpI 2026</h2>
@@ -164,6 +169,7 @@
 
 <footer>
   <div class="contenitore">
+    <p class="fiducia">✅ Regole aggiornate al <strong>15 dicembre 2026</strong> · Fonti ufficiali: <a href="https://www.inps.it" rel="noopener">INPS</a>, <a href="https://www.agenziaentrate.gov.it" rel="noopener">Agenzia delle Entrate</a>, <a href="https://www.normattiva.it" rel="noopener">Normattiva</a> · Stima informativa, non consulenza · 🔒 Calcoli e busta paga restano sul tuo dispositivo.</p>
     <p><strong>QuantoResta</strong> — Calcolatore gratuito della NASpI 2026 stimata. I calcoli avvengono interamente nel tuo browser: nessun dato viene inviato o salvato.</p>
     <p>Le regole applicate: D.Lgs. 22/2015 (artt. 3-5), L. 234/2021 (décalage dal 6° mese), circolare INPS n. 4/2026 (soglia 1.456,72&nbsp;€ e massimale 1.584,70&nbsp;€). Il risultato è una stima informativa e non costituisce consulenza previdenziale.</p>
     <p><a href="privacy.html">Privacy Policy</a> · <a href="index.html">Stipendio netto</a> · <a href="forfettario.html">Regime forfettario</a> · <a href="tredicesima.html">Tredicesima</a> · <a href="naspi.html">NASpI</a> · <a href="pensione.html">Pensione netta</a> · <a href="scadenze.html">Scadenze soldi</a> · <a href="guida.html">Guida al calcolo</a></p>
@@ -173,6 +179,7 @@
 
 <script src="naspi.js"></script>
 <script src="busta-paga.js"></script>
+<script src="condividi.js"></script>
 <script data-goatcounter="https://quantoresta.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

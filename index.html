@@ -11,6 +11,12 @@
 <meta property="og:description" content="Inserisci la tua RAL e scopri subito il netto mensile 2026, con il dettaglio di tasse e contributi. Gratis, senza registrazione.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#15803d">
+<meta property="og:url" content="https://giuseppe31271-max.github.io/quantoresta/">
+<meta property="og:image" content="https://giuseppe31271-max.github.io/quantoresta/og-image.svg">
+<meta property="og:image:alt" content="QuantoResta — quanto ti resta davvero?">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
 {
@@ -48,9 +54,20 @@
 </header>
 
 <main class="contenitore">
-  <section class="hero">
+  <section class="hero hero-compact">
     <h1>Quanto ti resta <em>davvero</em> dello stipendio?</h1>
-    <p>Inserisci la tua RAL e scopri subito il netto mensile 2026, con il dettaglio di INPS, IRPEF, detrazioni e taglio del cuneo fiscale. Gratis, senza registrazione, i tuoi dati non lasciano mai il tuo dispositivo.</p>
+    <p>Netto 2026 in 10 secondi. Gratis, senza registrazione, dati solo sul tuo dispositivo.</p>
+    <div class="scelte-rapide" aria-label="Da dove vuoi iniziare?">
+      <button type="button" data-vai="ral"><strong>So la RAL</strong><span>Dal lordo annuo al netto</span></button>
+      <button type="button" data-vai="busta"><strong>Ho la busta paga</strong><span>La leggo sul tuo telefono</span></button>
+      <button type="button" data-vai="netto"><strong>Voglio X netti</strong><span>Quanto chiedere di lordo</span></button>
+    </div>
+    <div class="risultato-rapido" aria-live="polite">
+      <span>Esempio RAL 30.000 € → netto mensile stimato</span>
+      <strong id="netto-rapido">—</strong>
+      <small id="netto-rapido-annuo">Cambia il numero qui sotto: si aggiorna subito.</small>
+    </div>
+    <p class="fiducia-inline">✅ Regole 2026 aggiornate al 15 dicembre 2026 · <a href="https://www.agenziaentrate.gov.it" rel="noopener">Agenzia delle Entrate</a> · <a href="https://www.inps.it" rel="noopener">INPS</a> · Stima, non consulenza fiscale.</p>
   </section>
 
   <section class="calcolatore" aria-label="Calcolatore stipendio netto">
@@ -59,7 +76,7 @@
         <p><strong>Non sai da dove iniziare?</strong> Ti serve un solo numero: quanto guadagni in un anno prima delle tasse. Si chiama RAL.</p>
         <p>Se non lo sai, carica la busta paga qui sotto: leggo io i numeri, senza che il file lasci il tuo telefono.</p>
       </div>
-      <div class="busta-paga" data-busta-paga data-pagina="index">
+      <div class="busta-paga" id="busta-paga-box" data-busta-paga data-pagina="index">
         <h2>📄 Hai la busta paga sotto mano? Caricala, leggo io i numeri</h2>
         <p>PDF oppure foto: trovo i valori, te li mostro e li usi solo se li confermi tu.</p>
         <p class="privacy-forte">🔒 Il file resta sul tuo telefono/computer: non viene inviato da nessuna parte, non viene salvato e nessuno lo vede.</p>
@@ -142,13 +159,15 @@
         <div class="legenda" id="legenda"></div>
         <p class="nota-bonus" id="nota-bonus">Incluso nel netto: <strong id="nota-bonus-valore">—</strong> di bonus in busta paga (somma esente e/o trattamento integrativo del taglio del cuneo).</p>
 
+        <p class="disclaimer-risultato">Stima con regole 2026 aggiornate al 15 dicembre 2026. Il netto reale può cambiare per contratto, addizionali locali e altre voci: non è consulenza fiscale.</p>
+        <div class="condividi" data-condividi="stipendio"></div>
         <h2>Il dettaglio, voce per voce</h2>
         <div id="dettaglio" class="dettaglio"></div>
       </div>
     </div>
   </section>
 
-  <section class="inverso" aria-label="Calcolatore inverso: dal netto alla RAL">
+  <section class="inverso" id="calcolatore-inverso" aria-label="Calcolatore inverso: dal netto alla RAL">
     <h2>Al contrario: quanto devo chiedere di lordo?</h2>
     <p>Inserisci il netto mensile che vorresti in busta paga e ti dico che RAL ti serve per ottenerlo (con le stesse mensilità, addizionali e familiari impostati qui sopra).</p>
     <div class="inverso-riga">
@@ -163,10 +182,6 @@
       <p class="inverso-pieno nota-verifica" id="netto-verifica"></p>
     </div>
   </section>
-
-  <div class="slot-pubblicita" aria-label="Spazio pubblicitario">
-    <span>Spazio pubblicitario</span>
-  </div>
 
   <section class="spiegazione">
     <h2>Come si calcola lo stipendio netto 2026</h2>
@@ -218,6 +233,7 @@
 
 <footer>
   <div class="contenitore">
+    <p class="fiducia">✅ Regole aggiornate al <strong>15 dicembre 2026</strong> · Fonti ufficiali: <a href="https://www.inps.it" rel="noopener">INPS</a>, <a href="https://www.agenziaentrate.gov.it" rel="noopener">Agenzia delle Entrate</a>, <a href="https://www.normattiva.it" rel="noopener">Normattiva</a> · Stima informativa, non consulenza · 🔒 Calcoli e busta paga restano sul tuo dispositivo.</p>
     <p><strong>QuantoResta</strong> — Calcolatore gratuito dello stipendio netto 2026. I calcoli avvengono interamente nel tuo browser: nessun dato viene inviato o salvato.</p>
     <p>Le regole applicate: TUIR artt. 11, 12 e 13, legge 199/2025 (scaglione 33%), legge 207/2024 (taglio del cuneo fiscale), D.L. 3/2020 (trattamento integrativo). Il risultato è una stima e non costituisce consulenza fiscale.</p>
     <p><a href="privacy.html">Privacy Policy</a> · <a href="index.html">Stipendio netto</a> · <a href="forfettario.html">Regime forfettario</a> · <a href="tredicesima.html">Tredicesima</a> · <a href="naspi.html">NASpI</a> · <a href="pensione.html">Pensione netta</a> · <a href="scadenze.html">Scadenze soldi</a> · <a href="guida.html">Guida al calcolo</a></p>
@@ -227,6 +243,7 @@
 
 <script src="app.js"></script>
 <script src="busta-paga.js"></script>
+<script src="condividi.js"></script>
 <script data-goatcounter="https://quantoresta.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
